@@ -25,6 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .w{max-width:1240px;margin-inline:auto}
 section{padding:clamp(56px,8vw,112px) var(--pad);position:relative}
 h2{font:400 clamp(84px,15vw,196px)/1.12 var(--show)}
+html[lang=en] h2:not(.t){font-size:clamp(72px,12vw,168px)}
 html[lang=en] h2{line-height:.95;margin-bottom:.12em}
 html[lang=ar] .baligh h2{margin-bottom:.22em}
 h2.t{text-wrap:balance;font-size:clamp(40px,6vw,76px);line-height:1.2}
@@ -48,33 +49,42 @@ html[lang=ar] .tech{text-align:right}
 
 /* nav */
 nav{position:absolute;inset:0 0 auto;z-index:8;display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);padding:10px var(--pad);font-weight:500;font-size:16px}
+nav>*{flex:none}
 nav a{text-decoration:none;padding:9px 0}nav a:hover{text-decoration:underline}
 nav button{margin-inline-start:auto;min-height:44px;padding:4px 18px;border:2px solid var(--ink);background:none;font-weight:700}
 nav button:hover{background:var(--ink);color:#fff}
 
-/* hero */
-.hero{min-height:max(100svh,700px);padding-top:70px;padding-bottom:0;background:linear-gradient(#ff4a34,#ff7a50 62%,#ffab84);overflow:clip;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
-.hgrid{display:grid;direction:ltr;gap:20px;align-items:end;width:100%;max-width:1400px;margin-inline:auto}
+/* hero: every size comes from the screen's height AND width, and each row owns its space */
+.hero{--h:max(100vh,560px);--av:calc(var(--h) - 70px);--land:calc(var(--av)*.4);--u:min(calc(var(--land)/410),calc(100vw/650));
+min-height:var(--h);padding-top:70px;padding-bottom:0;background:linear-gradient(#ff4a34,#ff7a50 62%,#ffab84);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+@supports(height:1svh){.hero{--h:max(100svh,560px)}}
+.hgrid{display:grid;direction:ltr;gap:20px;align-items:end;justify-content:space-between;grid-template-columns:minmax(0,440px) auto;width:100%;max-width:max(1500px,calc(var(--av)*1.145 + 500px));margin-inline:auto}
 .hgrid>*{direction:rtl}html[lang=en] .hgrid>*{direction:ltr}
-.name{width:min(100%,106svh);justify-self:end;position:relative;z-index:-1}
+.name{position:relative;z-index:-1}
+.hero .name{width:min(60vw,calc(var(--av)*1.145));justify-self:end}
 .name svg{width:100%;height:auto}
 .name .halo circle{fill:#fff;opacity:.13}
-.intro{max-width:400px;padding-bottom:6px}
-.intro b{display:block;font:400 clamp(27px,2.6vw,36px)/1.35 var(--show);margin-bottom:10px}
+.intro{padding-bottom:14px}
+.intro b{display:block;font:400 clamp(26px,2.5vw,38px)/1.35 var(--show);margin-bottom:10px}
 html[lang=en] .intro b{line-height:1.12}
 .full{font-weight:700;margin-bottom:8px}
-.land{grid-row:3;margin-inline:calc(var(--pad)*-1);height:clamp(270px,42svh,440px)}
-.land svg{width:100%;height:100%}
-.land a text{fill:#fff;font-size:21px;font-weight:700}
-.land a:hover text{text-decoration:underline}
-.land .truck{animation:drive 46s linear infinite}
-@keyframes drive{from{transform:translateX(1500px)}to{transform:translateX(-260px)}}
-.land .arc{animation:arc 2.4s infinite}.land .arc:nth-of-type(2){animation-delay:.3s}.land .arc:nth-of-type(3){animation-delay:.6s}
+.land{grid-row:3;margin-inline:calc(var(--pad)*-1);height:var(--land);position:relative;direction:ltr}
+#bg{position:absolute;inset:0 0 auto;width:100%;height:87.3%}
+.land::after{content:"";position:absolute;inset:auto 0 0;height:12.8%;background:repeating-linear-gradient(90deg,#fff 0 46px,#0000 46px 80px) 0 56%/100% 4px no-repeat,var(--ink)}
+.ob{position:absolute;bottom:12.7%;left:var(--x);width:calc(var(--w)*var(--u));transform:translateX(-50%);text-decoration:none;z-index:1}
+.ob svg{width:100%;height:auto}
+.ob b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:clamp(15px,calc(26*var(--u)),21px);line-height:1.5;white-space:nowrap}
+.ob:hover b,.ob:focus-visible b{text-decoration:underline}
+.sign{--x:37%;--w:126}.crane{--x:53%;--w:328}.crane b{bottom:calc(100% - 14*var(--u));left:20%}.mast{--x:69%;--w:150}.mast b{bottom:calc(100% + 1px)}
+#peak{bottom:auto;width:20px;height:20px;transform:translate(-50%,-50%);background:#fff;border-radius:50%}
+.truck{--w:206;left:0;bottom:calc(12.7% - 20*var(--u));z-index:2;transform:translateX(100vw);animation:drive 40s linear infinite}
+.truck b{bottom:38%;left:57%;font-size:clamp(11px,calc(27*var(--u)),21px)}
+@keyframes drive{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+.arc{animation:arc 2.4s infinite}.arc:nth-of-type(2){animation-delay:.3s}.arc:nth-of-type(3){animation-delay:.6s}
 @keyframes arc{0%,100%{opacity:.25}40%{opacity:1}}
-.land .hook{animation:hook 7s ease-in-out infinite alternate}@keyframes hook{to{transform:translateX(70px)}}
-@media(min-width:1120px){.hgrid{grid-template-columns:minmax(0,1fr) auto}.name{width:min(66vw,106svh)}}
-@media(max-width:1119px){.hgrid .name{order:-1}.intro{max-width:min(400px,58vw)}}
-@media(max-width:560px){.intro{max-width:none;padding-top:44px}.name{margin-top:14px}.hero{min-height:0}.land{margin-top:18px}}
+.hook{animation:hook 7s ease-in-out infinite alternate}@keyframes hook{to{transform:translateX(70px)}}
+@media(max-width:899px){.hero{--land:calc(var(--av)*.36);--u:min(calc(var(--land)/410),calc(100vw/690))}.sign{--x:13%}.crane{--x:50%}.mast{--x:85%}.hgrid{grid-template-columns:minmax(0,1fr)}.hero .name{order:-1;width:min(100%,calc(var(--av)*.85))}.intro{max-width:min(400px,58vw);margin-top:-5%}}
+@media(max-width:560px){.hero{--land:clamp(290px,84vw,380px);--u:min(calc(var(--land)/410),calc(100vw/730));min-height:0}.hero .name{width:100%;margin-top:10px}.intro{max-width:none;margin-top:0;padding-bottom:20px}}
 
 /* Nabeeh */
 .nabeeh{background:var(--sky);padding-bottom:0}
@@ -188,7 +198,7 @@ html[lang=ar] .verbs p{text-align:right}
 .rows li:first-child{padding-top:26px}
 .rows .b{height:26px;position:relative;margin-bottom:10px}
 .rows .b i{position:absolute;inset-block:0;min-width:15px}
-.rows h3{display:inline}.rows span.d{opacity:.88;margin-inline-start:12px;white-space:nowrap}
+.rows h3{display:inline;margin-inline-end:12px}.rows span.d{opacity:.88}
 
 /* contact */
 .contact{background:linear-gradient(#ff4a34,#ff7a50);overflow:clip;isolation:isolate}
@@ -199,14 +209,16 @@ html[lang=ar] .verbs p{text-align:right}
 .reach .btn{margin-top:10px}
 footer{background:var(--ink);color:#fff;padding:22px var(--pad);font-size:15px}
 @media(max-width:820px){
+h2:not(.t),html[lang=en] h2:not(.t){font-size:clamp(80px,22vw,150px)}
 .two,.naqla .two,.baligh .two,.floor .w,.road .w,.reach{grid-template-columns:minmax(0,1fr)}
 .road .w{gap:4px}.sum{padding-bottom:0}
 .verbs li{grid-template-columns:minmax(0,1fr);padding-bottom:16px}.deg{grid-template-columns:minmax(0,1fr)}
 .eye{width:150px;margin-left:-75px;top:50px}
 .bay{padding-inline:2%}.bay i{inset-inline:2px}.bays,.bay{border-width:6px;border-bottom:0}.bays{border-block:0;border-inline-end:0}.bay{border-inline-start:0}.bay i span{padding:2px 3px;letter-spacing:-.02em}
 }
-@media(max-width:420px){nav{gap:11px;font-size:15px}nav button{padding-inline:10px}.bay i span{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.land .truck{transform:translateX(1120px)}}
+@media(max-width:440px){nav{gap:11px;font-size:15px}nav button{padding-inline:10px}.bay i span{font-size:13px;white-space:normal;text-align:start}}
+@media(max-width:365px){nav{gap:8px;font-size:14px}nav button{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.truck{transform:translateX(74vw)}}
 </style>
 </head>
 <body>
@@ -234,25 +246,15 @@ footer{background:var(--ink);color:#fff;padding:22px var(--pad);font-size:15px}
 <b><span class="ar">في اسمي نقطة واحدة. اتبعها، تمرّ على كل نظام بنيته.</span><span class="en">My name is written with a single dot. Follow it through every system I’ve built.</span></b>
 <p><span class="ar">خريج ذكاء اصطناعي من جامعة أم القرى. أبني أنظمة ترى الموقع، وتفهم اللهجة، وترد بالصوت، وتستأذن الإنسان قبل القرار الحرج.</span><span class="en">AI graduate from Umm Al-Qura University. I build systems that see a site, understand dialect, answer by voice, and ask a human before the critical call.</span></p>
 </div>
-<h1 class="name"><svg viewBox="430 250 1362 590" role="img" aria-label="عبدالله Abdullah"><g class="halo"><circle cx="1450" cy="855" r="150"/><circle cx="1450" cy="855" r="270"/><circle cx="1450" cy="855" r="420"/></g><use href="#nm" fill="#24082b"/><rect class="spot" data-s="nuqta" x="1384" y="800" width="132" height="132"/></svg></h1>
+<h1 class="name"><svg viewBox="430 250 1362 690" role="img" aria-label="عبدالله Abdullah"><g class="halo"><circle cx="1450" cy="855" r="150"/><circle cx="1450" cy="855" r="270"/><circle cx="1450" cy="855" r="420"/></g><use href="#nm" fill="#24082b"/><rect class="spot" data-s="nuqta" x="1384" y="800" width="132" height="132"/></svg></h1>
 </div>
-<div class="land"><svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice">
-<path fill="#ffa07c" d="M0 250C60 232 100 162 150 152S230 240 290 236 390 122 450 114 560 230 620 226 760 172 820 170 960 236 1040 230 1200 152 1270 150 1400 220 1440 214V440H0Z"/>
-<path fill="none" stroke="#fff" stroke-width="4" d="M0 250C60 232 100 162 150 152S230 240 290 236 390 122 450 114 560 230 620 226"/>
-<path fill="#e2374b" d="M0 306 70 300 104 262H292L318 306 402 312 430 286H566L590 322 900 330 934 290H1110L1140 312 1216 316 1250 268H1440V440H0Z"/>
-<path fill="url(#hk)" opacity=".32" d="M0 306 70 300 104 262H150L132 330 150 440H0ZM402 312 430 286H470L456 350 470 440H380ZM900 330 934 290H980L962 350 980 440H880ZM1216 316 1250 268H1300L1280 340 1300 440H1200Z"/>
-<path fill="#ff8a63" d="M292 262 318 306 306 306 280 262ZM566 286 590 322 578 322 554 286ZM1110 290 1140 312 1124 312 1096 290Z"/>
-<path fill="#9c1a4a" d="M0 352C120 322 260 326 380 352S640 372 780 350 1080 316 1240 344 1400 352 1440 346V440H0Z"/>
-<path fill="url(#hk)" opacity=".4" d="M0 352C120 322 260 326 380 352 300 360 160 380 0 440ZM780 350C900 326 1080 316 1240 344 1100 350 900 372 760 440Z"/>
-<rect y="384" width="1440" height="56" fill="#24082b"/>
-<path stroke="#fff" stroke-width="4" stroke-dasharray="46 34" d="M0 416H1440"/>
-<a href="#adheed"><circle cx="450" cy="114" r="9" fill="#fff"/><circle cx="290" cy="236" r="7" fill="#fff"/><circle cx="150" cy="152" r="7" fill="#fff"/><text x="450" y="92" text-anchor="middle"><tspan class="ar">عضيد</tspan><tspan class="en">Adheed</tspan></text></a>
-<a href="#baligh"><path fill="#24082b" d="M536 290h9v96h-9zM576 290h9v96h-9z"/><rect x="498" y="180" width="126" height="126" fill="#fff"/><path fill="url(#hk)" opacity=".5" d="M498 306h126v8H498z"/><use href="#qrp" transform="translate(511.5 193.5) scale(3)" fill="#24082b"/><text x="561" y="168" text-anchor="middle"><tspan class="ar">بلّغ</tspan><tspan class="en">Baligh</tspan></text></a>
-<a href="#nabeeh"><path fill="#24082b" d="M686 384V196h12v188zM746 384V196h12v188zM806 384V244h12v140zM674 192h156v10H674zM674 248h156v10H674zM674 304h156v10H674zM674 356h156v10H674z"/><path fill="url(#hk)" opacity=".45" d="M698 258h48v46h-48zM758 314h48v42h-48z"/><path stroke="#24082b" stroke-width="5" fill="none" d="M866 384V92M890 384V92M866 384 890 350 866 316 890 282 866 248 890 214 866 180 890 146 866 112M640 108H960M640 126H960M878 72 660 108M878 72 950 108"/><rect x="924" y="126" width="34" height="34" fill="#24082b"/><g class="hook"><path stroke="#24082b" stroke-width="3" d="M680 126V150"/><path fill="#fff" d="M656 150h48v16h-48z"/></g>
-<path fill="#66c8ff" d="M797 168h18v18h-18z"/><circle cx="806" cy="160" r="7" fill="#c98a5e"/><path fill="#fff" d="M796 159a10 10 0 0 1 20 0z"/><path fill="#24082b" d="M798 184h7v9h-7zM808 184h7v9h-7z"/><text x="700" y="88" text-anchor="middle" style="fill:#24082b"><tspan class="ar">نبيه</tspan><tspan class="en">Nabeeh</tspan></text></a>
-<a href="#nabrah"><path stroke="#24082b" stroke-width="6" fill="none" d="M984 384 1010 196 1036 384M990 340H1030M996 296H1024M1001 256H1019M988 352 1026 300 998 290 1021 254"/><circle cx="1010" cy="190" r="8" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path class="arc" d="M1030 172a28 28 0 0 1 0 36M990 172a28 28 0 0 0 0 36"/><path class="arc" d="M1046 158a50 50 0 0 1 0 64M974 158a50 50 0 0 0 0 64"/><path class="arc" d="M1062 144a72 72 0 0 1 0 92M958 144a72 72 0 0 0 0 92"/></g><text x="1010" y="136" text-anchor="middle"><tspan class="ar">نبرة</tspan><tspan class="en">Nabrah</tspan></text></a>
-<g class="truck"><a href="#naqla"><path fill="#fff" d="M62 300H212V390H62z"/><path fill="url(#hk)" opacity=".4" d="M170 300H212V390H170z"/><path fill="#2c3df5" d="M6 336 26 318H58V390H6z"/><path fill="#aee4ff" d="M14 342 30 326H44V346H14z"/><g fill="#24082b" stroke="#fff" stroke-width="5"><circle cx="34" cy="392" r="13"/><circle cx="150" cy="392" r="13"/><circle cx="184" cy="392" r="13"/></g><text x="128" y="354" text-anchor="middle" style="fill:#24082b"><tspan class="ar">نقلة</tspan><tspan class="en">Naqla</tspan></text></a></g>
-</svg></div>
+<div class="land"><svg id="bg" aria-hidden="true"></svg>
+<a class="ob" id="peak" href="#adheed"><b><span class="ar">عضيد</span><span class="en">Adheed</span></b></a>
+<a class="ob sign" href="#baligh"><b><span class="ar">بلّغ</span><span class="en">Baligh</span></b><svg viewBox="498 180 126 204" aria-hidden="true"><path fill="#24082b" d="M536 290h9v96h-9zM576 290h9v96h-9z"/><rect x="498" y="180" width="126" height="126" fill="#fff"/><path fill="url(#hk)" opacity=".5" d="M498 306h126v8H498z"/><use href="#qrp" transform="translate(511.5 193.5) scale(3)" fill="#24082b"/></svg></a>
+<a class="ob crane" href="#nabeeh"><b><span class="ar">نبيه</span><span class="en">Nabeeh</span></b><svg viewBox="636 68 328 316" aria-hidden="true"><path fill="#24082b" d="M686 384V196h12v188zM746 384V196h12v188zM806 384V244h12v140zM674 192h156v10H674zM674 248h156v10H674zM674 304h156v10H674zM674 356h156v10H674z"/><path fill="url(#hk)" opacity=".45" d="M698 258h48v46h-48zM758 314h48v42h-48z"/><path stroke="#24082b" stroke-width="5" fill="none" d="M866 384V92M890 384V92M866 384 890 350 866 316 890 282 866 248 890 214 866 180 890 146 866 112M640 108H960M640 126H960M878 72 660 108M878 72 950 108"/><rect x="924" y="126" width="34" height="34" fill="#24082b"/><g class="hook"><path stroke="#24082b" stroke-width="3" d="M680 126V150"/><path fill="#fff" d="M656 150h48v16h-48z"/></g><path fill="#66c8ff" d="M797 168h18v18h-18z"/><circle cx="806" cy="160" r="7" fill="#c98a5e"/><path fill="#fff" d="M796 159a10 10 0 0 1 20 0z"/><path fill="#24082b" d="M798 184h7v9h-7zM808 184h7v9h-7z"/></svg></a>
+<a class="ob mast" href="#nabrah"><b><span class="ar">نبرة</span><span class="en">Nabrah</span></b><svg viewBox="935 140 150 244" aria-hidden="true"><path stroke="#24082b" stroke-width="6" fill="none" d="M984 384 1010 196 1036 384M990 340H1030M996 296H1024M1001 256H1019M988 352 1026 300 998 290 1021 254"/><circle cx="1010" cy="190" r="8" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path class="arc" d="M1030 172a28 28 0 0 1 0 36M990 172a28 28 0 0 0 0 36"/><path class="arc" d="M1046 158a50 50 0 0 1 0 64M974 158a50 50 0 0 0 0 64"/><path class="arc" d="M1062 144a72 72 0 0 1 0 92M958 144a72 72 0 0 0 0 92"/></g></svg></a>
+<a class="ob truck" href="#naqla"><svg viewBox="6 300 206 105" aria-hidden="true"><path fill="#fff" d="M62 300H212V390H62z"/><path fill="url(#hk)" opacity=".4" d="M170 300H212V390H170z"/><path fill="#2c3df5" d="M6 336 26 318H58V390H6z"/><path fill="#aee4ff" d="M14 342 30 326H44V346H14z"/><g fill="#24082b" stroke="#fff" stroke-width="5"><circle cx="34" cy="392" r="11"/><circle cx="150" cy="392" r="11"/><circle cx="184" cy="392" r="11"/></g></svg><b><span class="ar">نقلة</span><span class="en">Naqla</span></b></a>
+</div>
 </section>
 
 <section class="nabeeh" id="nabeeh"><div class="w">
@@ -388,7 +390,7 @@ function frame(now){
   if(alive-->0)raf=requestAnimationFrame(frame);
 }
 const kick=(n=50)=>{if(still)return;alive=Math.max(alive,n);if(!raf){tPrev=performance.now()-16;raf=requestAnimationFrame(frame)}};
-addEventListener('scroll',()=>kick(),{passive:true});addEventListener('resize',()=>kick());
+addEventListener('scroll',()=>kick(),{passive:true});addEventListener('resize',()=>{land();kick()});
 
 /* ---------- language ---------- */
 function setLang(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'عبدالله الحربي':'Abdullah Alharbi';
@@ -485,6 +487,21 @@ $('hr').oninput=read;
 const drag=e=>{if(e.pointerType!=='mouse'&&e.type==='pointermove'&&!e.buttons)return;const r=$('dn').getBoundingClientRect();$('hr').value=clamp((e.clientX-r.left)/r.width)*24;read()};
 $('dn').addEventListener('pointermove',drag);$('dn').addEventListener('pointerdown',drag);
 
+/* ---------- hero landscape, drawn at the screen's own size ---------- */
+// the far ridge is the same glucose curve as the dunes; its highest point is always kept clear for the label
+function land(){const s=$('bg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const sx=Math.max(W/1440,H/384*.7),sc=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${(W/2+(x-720)*sx).toFixed(1)} ${(y/384*H).toFixed(1)}`);
+  const span=clamp(W/60,9,24),pk=W<=560?.24:.25,top=Math.max(34,H*.15),gy=h=>mix(H*.68,top,(at((h%24+24)%24)-66)/155),px=h=>(pk+(h-14)/span)*W;
+  const run=(a,b)=>Array.from({length:121},(_,i)=>{const x=a+(b-a)*i/120;return x.toFixed(1)+' '+gy(14+(x/W-pk)*span).toFixed(1)}).join('L');
+  s.innerHTML=`<path fill="#ffa07c" d="M${run(0,W)}L${W} ${H}L0 ${H}Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M${run(0,Math.min(W,px(18)))}"/>`
+  +[[11,7],[9,7],[4,7]].map(([h,q])=>px(h)>12?`<circle cx="${px(h)}" cy="${gy(h)}" r="${q}" fill="#fff"/>`:'').join('')
+  +[['#e2374b',1,'M0 306L70 300L104 262L292 262L318 306L402 312L430 286L566 286L590 322L900 330L934 290L1110 290L1140 312L1216 316L1250 268L1440 268L1440 390L0 390Z'],
+    ['url(#hk)',.32,'M0 306L70 300L104 262L150 262L132 330L150 390L0 390ZM402 312L430 286L470 286L456 350L470 390L380 390ZM900 330L934 290L980 290L962 350L980 390L880 390ZM1216 316L1250 268L1300 268L1280 340L1300 390L1200 390Z'],
+    ['#ff8a63',1,'M292 262L318 306L306 306L280 262ZM566 286L590 322L578 322L554 286ZM1110 290L1140 312L1124 312L1096 290Z'],
+    ['#9c1a4a',1,'M0 352C120 322 260 326 380 352S640 372 780 350S1080 316 1240 344S1400 352 1440 346L1440 390L0 390Z'],
+    ['url(#hk)',.4,'M0 352C120 322 260 326 380 352C300 360 160 380 0 390ZM780 350C900 326 1080 316 1240 344C1100 350 900 372 760 390Z']].map(p=>`<path fill="${p[0]}" opacity="${p[1]}" d="${sc(p[2])}"/>`).join('');
+  const k=$('peak').style;k.left=px(14)+'px';k.top=gy(14)+'px'}
+
 /* ---------- Nabrah ---------- */
 const N=8,vib=Array(N).fill(-9),G=document.querySelector('#str g'),SV=document.querySelector('#str svg');let sR=0,pk=[4,.12];
 function strings(now=performance.now()){const W=SV.clientWidth,H=SV.clientHeight,rtl=root.dir==='rtl',g=(H-96)/(N-1),y0=48;if(!W)return;
@@ -532,7 +549,7 @@ const road=[
 [4.083,.083,'#ffb3d0','أكاديمية كاوست','KAUST Academy','فبراير 2026','February 2026','80 ساعة مكثفة في الذكاء الاصطناعي المتقدم: نقل التعلّم، تجزئة الصور، كشف الأجسام، وزيادة البيانات. بتقديم أعضاء هيئة تدريس كاوست وبالتعاون مع أم القرى.','An intensive 80-hour Advanced AI program: transfer learning, image segmentation, object detection and data augmentation. Taught by KAUST faculty in collaboration with UQU.'],
 [4.625,.126,'#22bdb4','الأكاديمية السعودية الرقمية','Saudi Digital Academy','16 أغسطس إلى 1 أكتوبر 2026','16 August to 1 October 2026','معسكر الذكاء الاصطناعي التوكيلي، 7 أسابيع: من RAG والوكيل الواحد إلى الأنظمة متعددة الوكلاء وتقييمها.','Agentic AI bootcamp, 7 weeks: from RAG and single agents to multi-agent systems and their evaluation.'],
 [4.797,.068,'#8d98ff','أكاديمية طويق','Tuwaiq Academy','18 أكتوبر إلى 12 نوفمبر 2026','18 October to 12 November 2026','معسكر أساسيات الذكاء الاصطناعي باستخدام أدوات Meta، 80 ساعة تدريبية.','AI bootcamp using Meta tools, 80 training hours.']];
-$('rows').innerHTML=road.map((r,i)=>`<li><div class="b"><i style="inset-inline-start:${r[0]*20}%;width:${r[1]*20}%;background:${r[2]}">${i?'':'<span class="spot" data-s="nuqta" style="position:absolute;width:46px;height:46px;top:-10px;inset-inline-end:-23px"></span>'}</i></div><h3>${t(r[3],r[4])}</h3><span class="d">${t(r[5],r[6])}</span><p>${t(r[7],r[8])}</p></li>`).join('');
+$('rows').innerHTML=road.map((r,i)=>`<li><div class="b"><i style="inset-inline-start:min(${r[0]*20}%,100% - 15px);width:${r[1]*20}%;background:${r[2]}">${i?'':'<span class="spot" data-s="nuqta" style="position:absolute;width:46px;height:46px;top:-10px;inset-inline-end:-23px"></span>'}</i></div><h3>${t(r[3],r[4])}</h3><span class="d">${t(r[5],r[6])}</span><p>${t(r[7],r[8])}</p></li>`).join('');
 
 /* ---------- contact ---------- */
 $('copy').onclick=async()=>{const b=$('copy'),o=b.innerHTML;let ok=1;try{await navigator.clipboard.writeText('abdullahomalharbi@gmail.com')}catch{ok=0}
@@ -541,9 +558,9 @@ $('copy').onclick=async()=>{const b=$('copy'),o=b.innerHTML;let ok=1;try{await n
 /* ---------- start ---------- */
 function find(){spots=[...document.querySelectorAll('.spot')]}
 let saved;try{saved=localStorage.getItem('lang')}catch{}
-site();truck();ticket(1);dunes();strings();find();
+site();truck();ticket(1);land();dunes();strings();find();
 setLang(location.hash==='#en'?'en':saved==='en'?'en':'ar');
-const ro=new ResizeObserver(()=>{dunes();strings();aim();park();last=null;trail=[];kick()});ro.observe(document.body);
+const ro=new ResizeObserver(()=>{land();dunes();strings();aim();park();last=null;trail=[];kick()});ro.observe(document.body);
 document.fonts?.ready.then(()=>{aim();park();last=null;kick()});
 }
 </script>
