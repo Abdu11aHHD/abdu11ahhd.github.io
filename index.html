@@ -58,14 +58,15 @@ nav button:hover{background:var(--ink);color:#fff}
 .hero{--h:max(100vh,560px);--av:calc(var(--h) - 70px);--land:calc(var(--av)*.4);--u:min(calc(var(--land)/410),calc(100vw/700));--g:max(12px,calc((100vw - 604*var(--u))*.07));--c:54%;
 min-height:var(--h);padding-top:70px;padding-bottom:0;background:linear-gradient(#ff4a34,#ff7a50 62%,#ffab84);overflow:hidden;display:grid;grid-template-rows:1fr auto;isolation:isolate}
 @supports(height:1svh){.hero{--h:max(100svh,560px)}}
-.hgrid{align-self:center;display:grid;direction:ltr;gap:20px;align-items:end;justify-content:space-between;grid-template-columns:minmax(0,440px) auto;width:100%;max-width:max(1500px,calc(var(--av)*1.145 + 500px));margin-inline:auto}
+.hgrid{align-self:center;display:grid;direction:ltr;gap:20px;align-items:end;justify-content:space-between;grid-template-columns:minmax(0,max(440px,calc(var(--av)*.56))) auto;width:100%;max-width:max(1500px,calc(var(--av)*1.145 + 940px));margin-inline:auto}
 .hgrid>*{direction:rtl}html[lang=en] .hgrid>*{direction:ltr}
 .name{position:relative;z-index:-1}
 .hero .name{width:min(60vw,calc(var(--av)*1.145));justify-self:end}
 .name svg{width:100%;height:auto}
 .name .halo circle{fill:#fff;opacity:.13}
 .intro{padding-bottom:14px}
-.intro b{display:block;font:400 clamp(26px,2.5vw,38px)/1.35 var(--show);margin-bottom:10px}
+.intro b{display:block;font:400 clamp(26px,min(2.5vw,4.9vh),58px)/1.35 var(--show);margin-bottom:10px;text-wrap:balance}
+.intro p{font-size:clamp(17px,min(1.05vw,2.1vh),27px);text-wrap:pretty}
 html[lang=en] .intro b{line-height:1.12}
 .full{font-weight:700;margin-bottom:8px}
 .land{grid-row:2;margin-inline:calc(var(--pad)*-1);height:var(--land);position:relative;direction:ltr}
@@ -75,18 +76,23 @@ html[lang=en] .intro b{line-height:1.12}
 .ob svg{width:100%;height:auto}
 .ob b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:clamp(15px,calc(26*var(--u)),21px);line-height:1.5;white-space:nowrap}
 .ob:hover b,.ob:focus-visible b{text-decoration:underline}
-.sign{--x:calc(var(--c) - 227*var(--u) - var(--g));--w:126}.crane{--x:var(--c);--w:328}.crane b{bottom:calc(100% - 14*var(--u));left:26%}.mast{--x:calc(var(--c) + 239*var(--u) + var(--g));--w:150}.mast b{bottom:calc(100% + 1px)}
-#peak{bottom:auto;width:20px;height:20px;transform:translate(-50%,-50%);background:#fff;border-radius:50%}
+.sign{--x:calc(var(--c) - 227*var(--u) - var(--g));--w:126}.crane{--x:var(--c);--w:328}.mast{--x:calc(var(--c) + 239*var(--u) + var(--g)*1.7);--w:150}.mast b{bottom:calc(100% + 2px)}
+/* every name is part of its object: printed on the billboard, lifted by the crane, sitting on the antenna */
+.sign b{left:0;width:100%;bottom:calc(100% - 5*var(--u));transform:none;background:#fff;text-align:center;font-size:clamp(15px,calc(30*var(--u)),30px);line-height:1.6}
+.crane b{left:24.4%;bottom:auto;top:calc(80*var(--u));width:calc(136*var(--u));height:calc(44*var(--u));min-height:20px;display:grid;place-content:center;background:#fff;font-size:clamp(13px,calc(27*var(--u)),28px);line-height:1;transform-origin:50% calc(-20*var(--u));animation:sway 3.4s ease-in-out infinite alternate}
+.crane b::before{content:"";position:absolute;left:12%;right:12%;bottom:100%;height:calc(20*var(--u));background:var(--ink);clip-path:polygon(50% 0,100% 100%,calc(100% - 5px) 100%,50% 3px,5px 100%,0 100%)}
+@keyframes sway{from{transform:translateX(-50%) rotate(-1.6deg)}to{transform:translateX(-50%) rotate(1.6deg)}}
+#peak{bottom:auto;width:20px;height:20px;transform:translate(-50%,-50%);background:#fff;border-radius:50%;box-shadow:0 0 0 9px #ffffff4d}
+#peak b{bottom:calc(100% + 8px)}
 .truck{--w:206;left:0;bottom:calc(12.7% - 20*var(--u));z-index:2;transform:translateX(100vw);animation:drive 40s linear infinite}
 .truck b{bottom:38%;left:57%;font-size:clamp(11px,calc(27*var(--u)),21px)}
 @keyframes drive{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
 .arc{animation:arc 2.4s infinite}.arc:nth-of-type(2){animation-delay:.3s}.arc:nth-of-type(3){animation-delay:.6s}
 @keyframes arc{0%,100%{opacity:.25}40%{opacity:1}}
-.hook{animation:hook 7s ease-in-out infinite alternate}@keyframes hook{to{transform:translateX(70px)}}
 @media(max-width:899px){.hero .name{width:min(50vw,calc(var(--av)*1.145))}}
 /* square or tall windows, and phones: the name takes the full width and the words sit beside its dot */
-@media(max-aspect-ratio:5/4),(max-width:640px){.hero{--land:calc(var(--av)*.36);--c:50%}.hgrid{grid-template-columns:minmax(0,1fr);max-width:calc(var(--av)*.85)}.hero .name{order:-1;width:100%}.intro{max-width:min(460px,64%);margin-top:-5%}}
-@media(max-width:560px){.hero{--land:clamp(290px,84vw,380px);--u:min(calc(var(--land)/410),calc(100vw/730));min-height:0}.hgrid{max-width:none}.hero .name{margin-top:10px}.intro{max-width:none;margin-top:0;padding-bottom:20px}}
+@media(max-aspect-ratio:5/4),(max-width:640px){.hero{--land:calc(var(--av)*.36);--u:min(calc(var(--land)/410),calc(100vw/900));--c:calc(50% - 12*var(--u) - .35*var(--g))}.hgrid{grid-template-columns:minmax(0,1fr);max-width:calc(var(--av)*.85)}.hero .name{order:-1;width:100%}.intro{max-width:min(460px,64%);margin-top:-5%}}
+@media(max-width:560px){.hero{--land:clamp(290px,84vw,380px);--u:min(calc(var(--land)/410),calc(100vw/760));min-height:0}.hgrid{max-width:none}.hero .name{margin-top:10px}.intro{max-width:none;margin-top:0;padding-bottom:20px}}
 
 /* Nabeeh */
 .nabeeh{background:var(--sky);padding-bottom:0}
@@ -192,8 +198,8 @@ html[lang=ar] .verbs p{text-align:right}
 
 /* path */
 .path{background:var(--ink);color:#fff}
-.deg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,56px);align-items:end;margin:18px 0 34px}
-.deg b{font:400 clamp(96px,17vw,220px)/.9 var(--show);direction:ltr}
+.deg{margin:18px 0 34px}.gpa{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(12px,1.6vw,24px);margin:0 0 14px;font:400 clamp(21px,6.4vw,60px)/1 var(--show);white-space:nowrap}
+.deg b{font:400 clamp(88px,17vw,220px)/.9 var(--show);direction:ltr}
 .years{display:grid;grid-template-columns:repeat(5,1fr);font-weight:700;font-size:15px}
 .years span{border-inline-start:2px solid #ffffff66;padding-inline-start:8px}
 .rows li{padding:12px 0 14px;border-top:1px solid #ffffff40}
@@ -214,7 +220,7 @@ footer{background:var(--ink);color:#fff;padding:22px var(--pad);font-size:15px}
 h2:not(.t),html[lang=en] h2:not(.t){font-size:clamp(80px,22vw,150px)}
 .two,.naqla .two,.baligh .two,.floor .w,.road .w,.reach{grid-template-columns:minmax(0,1fr)}
 .road .w{gap:4px}.sum{padding-bottom:0}
-.verbs li{grid-template-columns:minmax(0,1fr);padding-bottom:16px}.deg{grid-template-columns:minmax(0,1fr)}
+.verbs li{grid-template-columns:minmax(0,1fr);padding-bottom:16px}
 .eye{width:150px;margin-left:-75px;top:50px}
 .bay{padding-inline:2%}.bay i{inset-inline:2px}.bays,.bay{border-width:6px;border-bottom:0}.bays{border-block:0;border-inline-end:0}.bay{border-inline-start:0}.bay i span{padding:2px 3px;letter-spacing:-.02em}
 }
@@ -253,7 +259,7 @@ h2:not(.t),html[lang=en] h2:not(.t){font-size:clamp(80px,22vw,150px)}
 <div class="land"><svg id="bg" aria-hidden="true"></svg>
 <a class="ob" id="peak" href="#adheed"><b><span class="ar">عضيد</span><span class="en">Adheed</span></b></a>
 <a class="ob sign" href="#baligh"><b><span class="ar">بلّغ</span><span class="en">Baligh</span></b><svg viewBox="498 180 126 204" aria-hidden="true"><path fill="#24082b" d="M536 290h9v96h-9zM576 290h9v96h-9z"/><rect x="498" y="180" width="126" height="126" fill="#fff"/><path fill="url(#hk)" opacity=".5" d="M498 306h126v8H498z"/><use href="#qrp" transform="translate(511.5 193.5) scale(3)" fill="#24082b"/></svg></a>
-<a class="ob crane" href="#nabeeh"><b><span class="ar">نبيه</span><span class="en">Nabeeh</span></b><svg viewBox="636 68 328 316" aria-hidden="true"><path fill="#24082b" d="M686 384V196h12v188zM746 384V196h12v188zM806 384V244h12v140zM674 192h156v10H674zM674 248h156v10H674zM674 304h156v10H674zM674 356h156v10H674z"/><path fill="url(#hk)" opacity=".45" d="M698 258h48v46h-48zM758 314h48v42h-48z"/><path stroke="#24082b" stroke-width="5" fill="none" d="M866 384V92M890 384V92M866 384 890 350 866 316 890 282 866 248 890 214 866 180 890 146 866 112M640 108H960M640 126H960M878 72 660 108M878 72 950 108"/><rect x="924" y="126" width="34" height="34" fill="#24082b"/><g class="hook"><path stroke="#24082b" stroke-width="3" d="M680 126V150"/><path fill="#fff" d="M656 150h48v16h-48z"/></g><path fill="#66c8ff" d="M797 168h18v18h-18z"/><circle cx="806" cy="160" r="7" fill="#c98a5e"/><path fill="#fff" d="M796 159a10 10 0 0 1 20 0z"/><path fill="#24082b" d="M798 184h7v9h-7zM808 184h7v9h-7z"/></svg></a>
+<a class="ob crane" href="#nabeeh"><b><span class="ar">نبيه</span><span class="en">Nabeeh</span></b><svg viewBox="636 68 328 316" aria-hidden="true"><path fill="#24082b" d="M686 384V218h12v166zM746 384V218h12v166zM806 384V252h12v132zM674 214h156v10H674zM674 262h156v10H674zM674 310h156v10H674zM674 358h156v10H674z"/><path fill="url(#hk)" opacity=".45" d="M698 272h48v38h-48zM758 320h48v38h-48z"/><path stroke="#24082b" stroke-width="5" fill="none" d="M866 384V92M890 384V92M866 384 890 350 866 316 890 282 866 248 890 214 866 180 890 146 866 112M640 108H960M640 126H960M878 72 660 108M878 72 950 108"/><rect x="924" y="126" width="34" height="34" fill="#24082b"/><g transform="translate(0 22)"><path fill="#66c8ff" d="M797 168h18v18h-18z"/><circle cx="806" cy="160" r="7" fill="#c98a5e"/><path fill="#fff" d="M796 159a10 10 0 0 1 20 0z"/><path fill="#24082b" d="M798 184h7v9h-7zM808 184h7v9h-7z"/></g></svg></a>
 <a class="ob mast" href="#nabrah"><b><span class="ar">نبرة</span><span class="en">Nabrah</span></b><svg viewBox="935 140 150 244" aria-hidden="true"><path stroke="#24082b" stroke-width="6" fill="none" d="M984 384 1010 196 1036 384M990 340H1030M996 296H1024M1001 256H1019M988 352 1026 300 998 290 1021 254"/><circle cx="1010" cy="190" r="8" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path class="arc" d="M1030 172a28 28 0 0 1 0 36M990 172a28 28 0 0 0 0 36"/><path class="arc" d="M1046 158a50 50 0 0 1 0 64M974 158a50 50 0 0 0 0 64"/><path class="arc" d="M1062 144a72 72 0 0 1 0 92M958 144a72 72 0 0 0 0 92"/></g></svg></a>
 <a class="ob truck" href="#naqla"><svg viewBox="6 300 206 105" aria-hidden="true"><path fill="#fff" d="M62 300H212V390H62z"/><path fill="url(#hk)" opacity=".4" d="M170 300H212V390H170z"/><path fill="#2c3df5" d="M6 336 26 318H58V390H6z"/><path fill="#aee4ff" d="M14 342 30 326H44V346H14z"/><g fill="#24082b" stroke="#fff" stroke-width="5"><circle cx="34" cy="392" r="11"/><circle cx="150" cy="392" r="11"/><circle cx="184" cy="392" r="11"/></g></svg><b><span class="ar">نقلة</span><span class="en">Naqla</span></b></a>
 </div>
@@ -342,7 +348,7 @@ h2:not(.t),html[lang=en] h2:not(.t){font-size:clamp(80px,22vw,150px)}
 
 <section class="path dark" id="path"><div class="w">
 <h2 class="t"><span class="ar">بكالوريوس الذكاء الاصطناعي، بتقدير ممتاز ومرتبة الشرف الثانية</span><span class="en">B.Sc. in Artificial Intelligence, graded Excellent with second honours</span></h2>
-<div class="deg"><b>3.62</b><p class="sub"><span class="ar">من 4.00، كلية الحاسبات، جامعة أم القرى، مكة المكرمة</span><span class="en">out of 4.00, College of Computing, Umm Al-Qura University, Makkah</span></p></div>
+<div class="deg"><p class="gpa"><b>3.62</b> <span class="ar">من 4.00</span><span class="en">out of 4.00</span></p><p class="sub"><span class="ar">كلية الحاسبات، جامعة أم القرى، مكة المكرمة</span><span class="en">College of Computing, Umm Al-Qura University, Makkah</span></p></div>
 <div class="years" aria-hidden="true"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
 <ol class="rows" id="rows"></ol>
 <p class="note"><span class="ar">اللغات: العربية لغة أم، والإنجليزية بإتقان.</span><span class="en">Languages: Arabic, native. English, proficient.</span></p>
@@ -493,9 +499,9 @@ $('dn').addEventListener('pointermove',drag);$('dn').addEventListener('pointerdo
 // the far ridge is the same glucose curve as the dunes; its highest point is always kept clear for the label
 function land(){const s=$('bg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const sx=Math.max(W/1440,H/384*.7),sc=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${(W/2+(x-720)*sx).toFixed(1)} ${(y/384*H).toFixed(1)}`);
-  const span=clamp(W/60,9,24),pk=W<=900?.2:.24,top=Math.max(34,H*.15),gy=h=>mix(H*.68,top,(at((h%24+24)%24)-66)/155),px=h=>(pk+(h-14)/span)*W;
+  const sg=document.querySelector('.sign'),bx=sg.offsetLeft-sg.offsetWidth/2,p0=W<=900?.2:.24,span=clamp(W/60,9,24),pk=bx>84?Math.min(p0,(bx-38)/W):p0,top=Math.max(46,H*.21),gy=h=>mix(H*.68,top,(at((h%24+24)%24)-66)/155),px=h=>(pk+(h-14)/span)*W;
   const run=(a,b)=>Array.from({length:121},(_,i)=>{const x=a+(b-a)*i/120;return x.toFixed(1)+' '+gy(14+(x/W-pk)*span).toFixed(1)}).join('L');
-  s.innerHTML=`<path fill="#ffa07c" d="M${run(0,W)}L${W} ${H}L0 ${H}Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M${run(0,Math.min(W,px(18)))}"/>`
+  s.innerHTML=`<path fill="#ffa07c" d="M${run(0,W)}L${W} ${H}L0 ${H}Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M${run(0,px(14))}"/>`
   +[[11,7],[9,7],[4,7]].map(([h,q])=>px(h)>12?`<circle cx="${px(h)}" cy="${gy(h)}" r="${q}" fill="#fff"/>`:'').join('')
   +[['#e2374b',1,'M0 306L70 300L104 262L292 262L318 306L402 312L430 286L566 286L590 322L900 330L934 290L1110 290L1140 312L1216 316L1250 268L1440 268L1440 390L0 390Z'],
     ['url(#hk)',.32,'M0 306L70 300L104 262L150 262L132 330L150 390L0 390ZM402 312L430 286L470 286L456 350L470 390L380 390ZM900 330L934 290L980 290L962 350L980 390L880 390ZM1216 316L1250 268L1300 268L1280 340L1300 390L1200 390Z'],
@@ -563,6 +569,10 @@ let saved;try{saved=localStorage.getItem('lang')}catch{}
 site();truck();ticket(1);land();dunes();strings();find();
 setLang(location.hash==='#en'?'en':saved==='en'?'en':'ar');
 const ro=new ResizeObserver(()=>{land();dunes();strings();aim();park();last=null;trail=[];kick()});ro.observe(document.body);
+// an open tab, or a copy saved by the browser, moves to the newest version by itself (once per version)
+if(location.hostname.endsWith('github.io')){const fresh=()=>fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(a=>{const v=a.headers.get('last-modified');
+  if(v&&Date.parse(v)>Date.parse(document.lastModified)&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{});
+  fresh();document.addEventListener('visibilitychange',()=>document.hidden||fresh())}
 document.fonts?.ready.then(()=>{aim();park();last=null;kick()});
 }
 </script>
