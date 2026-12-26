@@ -55,10 +55,10 @@ nav button{margin-inline-start:auto;min-height:44px;padding:4px 18px;border:2px 
 nav button:hover{background:var(--ink);color:#fff}
 
 /* hero: every size comes from the screen's height AND width, and each row owns its space */
-.hero{--h:max(100vh,560px);--av:calc(var(--h) - 70px);--land:calc(var(--av)*.4);--u:min(calc(var(--land)/410),calc(100vw/650));
-min-height:var(--h);padding-top:70px;padding-bottom:0;background:linear-gradient(#ff4a34,#ff7a50 62%,#ffab84);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate}
+.hero{--h:max(100vh,560px);--av:calc(var(--h) - 70px);--land:calc(var(--av)*.4);--u:min(calc(var(--land)/410),calc(100vw/700));--g:max(12px,calc((100vw - 604*var(--u))*.07));--c:54%;
+min-height:var(--h);padding-top:70px;padding-bottom:0;background:linear-gradient(#ff4a34,#ff7a50 62%,#ffab84);overflow:hidden;display:grid;grid-template-rows:1fr auto;isolation:isolate}
 @supports(height:1svh){.hero{--h:max(100svh,560px)}}
-.hgrid{display:grid;direction:ltr;gap:20px;align-items:end;justify-content:space-between;grid-template-columns:minmax(0,440px) auto;width:100%;max-width:max(1500px,calc(var(--av)*1.145 + 500px));margin-inline:auto}
+.hgrid{align-self:center;display:grid;direction:ltr;gap:20px;align-items:end;justify-content:space-between;grid-template-columns:minmax(0,440px) auto;width:100%;max-width:max(1500px,calc(var(--av)*1.145 + 500px));margin-inline:auto}
 .hgrid>*{direction:rtl}html[lang=en] .hgrid>*{direction:ltr}
 .name{position:relative;z-index:-1}
 .hero .name{width:min(60vw,calc(var(--av)*1.145));justify-self:end}
@@ -68,14 +68,14 @@ min-height:var(--h);padding-top:70px;padding-bottom:0;background:linear-gradient
 .intro b{display:block;font:400 clamp(26px,2.5vw,38px)/1.35 var(--show);margin-bottom:10px}
 html[lang=en] .intro b{line-height:1.12}
 .full{font-weight:700;margin-bottom:8px}
-.land{grid-row:3;margin-inline:calc(var(--pad)*-1);height:var(--land);position:relative;direction:ltr}
+.land{grid-row:2;margin-inline:calc(var(--pad)*-1);height:var(--land);position:relative;direction:ltr}
 #bg{position:absolute;inset:0 0 auto;width:100%;height:87.3%}
 .land::after{content:"";position:absolute;inset:auto 0 0;height:12.8%;background:repeating-linear-gradient(90deg,#fff 0 46px,#0000 46px 80px) 0 56%/100% 4px no-repeat,var(--ink)}
 .ob{position:absolute;bottom:12.7%;left:var(--x);width:calc(var(--w)*var(--u));transform:translateX(-50%);text-decoration:none;z-index:1}
 .ob svg{width:100%;height:auto}
 .ob b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:clamp(15px,calc(26*var(--u)),21px);line-height:1.5;white-space:nowrap}
 .ob:hover b,.ob:focus-visible b{text-decoration:underline}
-.sign{--x:37%;--w:126}.crane{--x:53%;--w:328}.crane b{bottom:calc(100% - 14*var(--u));left:20%}.mast{--x:69%;--w:150}.mast b{bottom:calc(100% + 1px)}
+.sign{--x:calc(var(--c) - 227*var(--u) - var(--g));--w:126}.crane{--x:var(--c);--w:328}.crane b{bottom:calc(100% - 14*var(--u));left:26%}.mast{--x:calc(var(--c) + 239*var(--u) + var(--g));--w:150}.mast b{bottom:calc(100% + 1px)}
 #peak{bottom:auto;width:20px;height:20px;transform:translate(-50%,-50%);background:#fff;border-radius:50%}
 .truck{--w:206;left:0;bottom:calc(12.7% - 20*var(--u));z-index:2;transform:translateX(100vw);animation:drive 40s linear infinite}
 .truck b{bottom:38%;left:57%;font-size:clamp(11px,calc(27*var(--u)),21px)}
@@ -83,8 +83,10 @@ html[lang=en] .intro b{line-height:1.12}
 .arc{animation:arc 2.4s infinite}.arc:nth-of-type(2){animation-delay:.3s}.arc:nth-of-type(3){animation-delay:.6s}
 @keyframes arc{0%,100%{opacity:.25}40%{opacity:1}}
 .hook{animation:hook 7s ease-in-out infinite alternate}@keyframes hook{to{transform:translateX(70px)}}
-@media(max-width:899px){.hero{--land:calc(var(--av)*.36);--u:min(calc(var(--land)/410),calc(100vw/690))}.sign{--x:13%}.crane{--x:50%}.mast{--x:85%}.hgrid{grid-template-columns:minmax(0,1fr)}.hero .name{order:-1;width:min(100%,calc(var(--av)*.85))}.intro{max-width:min(400px,58vw);margin-top:-5%}}
-@media(max-width:560px){.hero{--land:clamp(290px,84vw,380px);--u:min(calc(var(--land)/410),calc(100vw/730));min-height:0}.hero .name{width:100%;margin-top:10px}.intro{max-width:none;margin-top:0;padding-bottom:20px}}
+@media(max-width:899px){.hero .name{width:min(50vw,calc(var(--av)*1.145))}}
+/* square or tall windows, and phones: the name takes the full width and the words sit beside its dot */
+@media(max-aspect-ratio:5/4),(max-width:640px){.hero{--land:calc(var(--av)*.36);--c:50%}.hgrid{grid-template-columns:minmax(0,1fr);max-width:calc(var(--av)*.85)}.hero .name{order:-1;width:100%}.intro{max-width:min(460px,64%);margin-top:-5%}}
+@media(max-width:560px){.hero{--land:clamp(290px,84vw,380px);--u:min(calc(var(--land)/410),calc(100vw/730));min-height:0}.hgrid{max-width:none}.hero .name{margin-top:10px}.intro{max-width:none;margin-top:0;padding-bottom:20px}}
 
 /* Nabeeh */
 .nabeeh{background:var(--sky);padding-bottom:0}
@@ -491,7 +493,7 @@ $('dn').addEventListener('pointermove',drag);$('dn').addEventListener('pointerdo
 // the far ridge is the same glucose curve as the dunes; its highest point is always kept clear for the label
 function land(){const s=$('bg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const sx=Math.max(W/1440,H/384*.7),sc=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${(W/2+(x-720)*sx).toFixed(1)} ${(y/384*H).toFixed(1)}`);
-  const span=clamp(W/60,9,24),pk=W<=560?.24:.25,top=Math.max(34,H*.15),gy=h=>mix(H*.68,top,(at((h%24+24)%24)-66)/155),px=h=>(pk+(h-14)/span)*W;
+  const span=clamp(W/60,9,24),pk=W<=900?.2:.24,top=Math.max(34,H*.15),gy=h=>mix(H*.68,top,(at((h%24+24)%24)-66)/155),px=h=>(pk+(h-14)/span)*W;
   const run=(a,b)=>Array.from({length:121},(_,i)=>{const x=a+(b-a)*i/120;return x.toFixed(1)+' '+gy(14+(x/W-pk)*span).toFixed(1)}).join('L');
   s.innerHTML=`<path fill="#ffa07c" d="M${run(0,W)}L${W} ${H}L0 ${H}Z"/><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M${run(0,Math.min(W,px(18)))}"/>`
   +[[11,7],[9,7],[4,7]].map(([h,q])=>px(h)>12?`<circle cx="${px(h)}" cy="${gy(h)}" r="${q}" fill="#fff"/>`:'').join('')
@@ -500,7 +502,7 @@ function land(){const s=$('bg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
     ['#ff8a63',1,'M292 262L318 306L306 306L280 262ZM566 286L590 322L578 322L554 286ZM1110 290L1140 312L1124 312L1096 290Z'],
     ['#9c1a4a',1,'M0 352C120 322 260 326 380 352S640 372 780 350S1080 316 1240 344S1400 352 1440 346L1440 390L0 390Z'],
     ['url(#hk)',.4,'M0 352C120 322 260 326 380 352C300 360 160 380 0 390ZM780 350C900 326 1080 316 1240 344C1100 350 900 372 760 390Z']].map(p=>`<path fill="${p[0]}" opacity="${p[1]}" d="${sc(p[2])}"/>`).join('');
-  const k=$('peak').style;k.left=px(14)+'px';k.top=gy(14)+'px'}
+  const k=$('peak').style;k.left=pk*100+'%';k.top=gy(14)+'px'}
 
 /* ---------- Nabrah ---------- */
 const N=8,vib=Array(N).fill(-9),G=document.querySelector('#str g'),SV=document.querySelector('#str svg');let sR=0,pk=[4,.12];
